@@ -1,0 +1,29 @@
+package com.studyroom.reservation;
+
+import com.studyroom.global.auth.AuthInterceptor;
+import com.studyroom.reservation.dto.CreateReservationRequest;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/reservations")
+public class ReservationController {
+
+    private final ReservationService reservationService;
+
+    public ReservationController(ReservationService reservationService) {
+        this.reservationService = reservationService;
+    }
+
+    @PostMapping
+    public ResponseEntity<Long> reserve(@RequestAttribute(AuthInterceptor.LOGIN_MEMBER_ID) Long memberId,
+                                        @RequestBody @Valid CreateReservationRequest request) {
+        Long id = reservationService.reserve(memberId, request.roomId(), request.startAt(), request.endAt());
+        return ResponseEntity.ok(id);
+    }
+}

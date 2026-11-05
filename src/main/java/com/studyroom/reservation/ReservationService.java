@@ -26,7 +26,7 @@ public class ReservationService {
 
     @Transactional
     public Long reserve(Long memberId, Long roomId, LocalDateTime startAt, LocalDateTime endAt) {
-        StudyRoom room = studyRoomRepository.findById(roomId)
+        StudyRoom room = studyRoomRepository.findByIdForUpdate(roomId)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 스터디룸입니다."));
         if (!startAt.isBefore(endAt)) {
             throw new IllegalArgumentException("종료 시각은 시작 시각보다 늦어야 합니다.");

@@ -21,6 +21,9 @@ public class MemberService {
 
     @Transactional
     public Long signup(String email, String password, String name) {
+        if (memberRepository.existsByEmail(email)) {
+            throw new IllegalArgumentException("이미 가입된 이메일입니다.");
+        }
         Member member = memberRepository.save(new Member(email, passwordEncoder.encode(password), name, MemberRole.USER));
         return member.getId();
     }

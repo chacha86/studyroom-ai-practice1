@@ -36,4 +36,14 @@ public class ReservationService {
         Reservation reservation = reservationRepository.save(new Reservation(room, member, startAt, endAt));
         return reservation.getId();
     }
+
+    @Transactional
+    public void cancel(Long memberId, Long reservationId) {
+        Reservation reservation = reservationRepository.findById(reservationId)
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 예약입니다."));
+        if (!reservation.getMember().getId().equals(memberId)) {
+            throw new IllegalArgumentException("본인 예약만 취소할 수 있습니다.");
+        }
+        reservation.cancel();
+    }
 }

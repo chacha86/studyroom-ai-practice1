@@ -31,6 +31,9 @@ public class ReservationService {
         if (!startAt.isBefore(endAt)) {
             throw new IllegalArgumentException("종료 시각은 시작 시각보다 늦어야 합니다.");
         }
+        if (reservationRepository.existsOverlap(roomId, startAt, endAt, ReservationStatus.CANCELED)) {
+            throw new IllegalStateException("이미 예약된 시간대입니다.");
+        }
         Member member = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
         Reservation reservation = reservationRepository.save(new Reservation(room, member, startAt, endAt));

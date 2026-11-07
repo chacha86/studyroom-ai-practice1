@@ -18,7 +18,8 @@ public class RoomController {
     }
 
     @GetMapping
-    public List<StudyRoom> rooms(@RequestParam(defaultValue = "0") int page) {
-        return roomQueryService.findRooms(page).getContent();
+    public List<StudyRoom> rooms(@RequestParam(required = false) String region,
+                                @RequestParam(defaultValue = "0") int page) {
+        return roomQueryService.findRooms(region, page).getContent();
     }
 }

@@ -18,7 +18,11 @@ public class RoomQueryService {
         this.studyRoomRepository = studyRoomRepository;
     }
 
-    public Page<StudyRoom> findRooms(int page) {
-        return studyRoomRepository.findAll(PageRequest.of(page, PAGE_SIZE, Sort.by("id")));
+    public Page<StudyRoom> findRooms(String region, int page) {
+        PageRequest pageable = PageRequest.of(page, PAGE_SIZE, Sort.by("id"));
+        if (region == null || region.isBlank()) {
+            return studyRoomRepository.findAll(pageable);
+        }
+        return studyRoomRepository.findByRegion(region, pageable);
     }
 }

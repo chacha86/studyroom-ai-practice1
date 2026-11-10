@@ -2,8 +2,10 @@ package com.studyroom.reservation;
 
 import com.studyroom.member.Member;
 import com.studyroom.member.MemberRepository;
+import com.studyroom.notification.ReservationCreatedEvent;
 import com.studyroom.room.StudyRoom;
 import com.studyroom.room.StudyRoomRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,13 +17,16 @@ public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final StudyRoomRepository studyRoomRepository;
     private final MemberRepository memberRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     public ReservationService(ReservationRepository reservationRepository,
                               StudyRoomRepository studyRoomRepository,
-                              MemberRepository memberRepository) {
+                              MemberRepository memberRepository,
+                              ApplicationEventPublisher eventPublisher) {
         this.reservationRepository = reservationRepository;
         this.studyRoomRepository = studyRoomRepository;
         this.memberRepository = memberRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -37,6 +42,8 @@ public class ReservationService {
         Member member = memberRepository.findById(memberId)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
         Reservation reservation = reservationRepository.save(new Reservation(room, member, startAt, endAt));
+        eventPublisher.publishEvent(
+                new ReservationCreatedEvent(reservation.getId(), member.getEmail(), reservation.getStatus()));
         return reservation.getId();
     }
 

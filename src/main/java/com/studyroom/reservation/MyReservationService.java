@@ -4,6 +4,7 @@ import com.studyroom.reservation.dto.MyReservationResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -17,7 +18,7 @@ public class MyReservationService {
     }
 
     public List<MyReservationResponse> findMyReservations(Long memberId) {
-        return reservationRepository.findByMemberId(memberId).stream()
+        return reservationRepository.findByMemberIdAndStartAtAfterOrderByStartAtAsc(memberId, LocalDateTime.now()).stream()
                 .map(MyReservationResponse::from)
                 .toList();
     }

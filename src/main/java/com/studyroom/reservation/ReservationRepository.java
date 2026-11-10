@@ -21,5 +21,5 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
                           @Param("endAt") LocalDateTime endAt,
                           @Param("canceled") ReservationStatus canceled);
 
-    List<Reservation> findByMemberId(Long memberId);
+    List<Reservation> findByMemberIdAndStartAtAfterOrderByStartAtAsc(Long memberId, LocalDateTime now);
 }

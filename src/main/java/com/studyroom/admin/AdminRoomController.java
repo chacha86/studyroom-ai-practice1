@@ -1,5 +1,6 @@
 package com.studyroom.admin;
 
+import com.studyroom.global.auth.AdminOnly;
 import com.studyroom.room.StudyRoom;
 import com.studyroom.room.StudyRoomRepository;
 import jakarta.validation.Valid;
@@ -19,6 +20,7 @@ public class AdminRoomController {
         this.studyRoomRepository = studyRoomRepository;
     }
 
+    @AdminOnly
     @PostMapping
     public ResponseEntity<Long> create(@RequestBody @Valid CreateRoomRequest request) {
         StudyRoom room = studyRoomRepository.save(new StudyRoom(request.name(), request.region(), request.capacity()));

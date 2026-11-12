@@ -1,5 +1,6 @@
 package com.studyroom.room;
 
+import com.studyroom.room.dto.RoomResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -18,11 +19,11 @@ public class RoomQueryService {
         this.studyRoomRepository = studyRoomRepository;
     }
 
-    public Page<StudyRoom> findRooms(String region, int page) {
+    public Page<RoomResponse> findRooms(String region, int page) {
         PageRequest pageable = PageRequest.of(page, PAGE_SIZE, Sort.by("id"));
         if (region == null || region.isBlank()) {
-            return studyRoomRepository.findAll(pageable);
+            return studyRoomRepository.findAll(pageable).map(RoomResponse::from);
         }
-        return studyRoomRepository.findByRegion(region, pageable);
+        return studyRoomRepository.findByRegion(region, pageable).map(RoomResponse::from);
     }
 }

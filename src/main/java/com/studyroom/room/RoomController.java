@@ -1,5 +1,6 @@
 package com.studyroom.room;
 
+import com.studyroom.room.dto.RoomResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -18,7 +19,7 @@ public class RoomController {
     }
 
     @GetMapping
-    public List<StudyRoom> rooms(@RequestParam(required = false) String region,
+    public List<RoomResponse> rooms(@RequestParam(required = false) String region,
                                 @RequestParam(defaultValue = "0") int page) {
         return roomQueryService.findRooms(region, page).getContent();
     }

@@ -1,6 +1,7 @@
 package com.studyroom.notification;
 
 import com.studyroom.reservation.ReservationStatus;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
@@ -14,6 +15,7 @@ public class ReservationMailListener {
         this.mailSender = mailSender;
     }
 
+    @Async
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void onReservationCreated(ReservationCreatedEvent event) {
         if (event.status() != ReservationStatus.CONFIRMED) {

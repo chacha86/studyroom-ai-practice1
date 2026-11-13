@@ -55,7 +55,7 @@ public class ReservationService {
             throw new IllegalArgumentException("본인 예약만 취소할 수 있습니다.");
         }
         if (!LocalDateTime.now().isBefore(reservation.getStartAt().minusHours(1))) {
-            throw new IllegalStateException("시작 1시간 전까지만 취소할 수 있습니디.");
+            throw new IllegalStateException("시작 1시간 전까지만 취소할 수 있습니다.");
         }
         reservation.cancel();
     }
